@@ -1,0 +1,46 @@
+// Problème 2 : Produit scalaire et orthogonalité
+
+Procédure dot_product(v1[], v2[], n, ps)
+    entier i
+    ps <- 0
+    Pour i de 0 à n-1
+        ps <- ps + v1[i] * v2[i]
+    FinPour
+FinProcédure
+
+Algorithme TestOrthogonalite
+    entier n, i, ps
+    n <- 3
+    Tableau v1[3] = {1, 2, 3}
+    Tableau v2[3] = {4, -8, 4}
+
+    dot_product(v1, v2, n, ps)
+    Si ps = 0 Alors
+        Afficher "Les vecteurs sont orthogonaux"
+    Sinon
+        Afficher "Les vecteurs ne sont pas orthogonaux"
+    FinSi
+FinAlgorithme
+
+// Variante avec une fonction
+
+Fonction dot_product(v1[], v2[], n) : entier
+    entier i, ps
+    ps <- 0
+    Pour i de 0 à n-1
+        ps <- ps + v1[i] * v2[i]
+    FinPour
+    Retourner ps
+FinFonction
+
+Algorithme TestOrthogonaliteFonction
+    entier n, ps
+    n <- 3
+    Tableau v1[3] = {1, 2, 3}
+    Tableau v2[3] = {4, -8, 4}
+
+    ps <- dot_product(v1, v2, n)
+    Si ps = 0 Alors
+        Afficher "Les vecteurs sont orthogonaux"
+    Sinon
+        Afficher "Les vecteurs ne sont pas orthogonaux"

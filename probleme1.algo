@@ -1,0 +1,39 @@
+// Somme des éléments distincts de deux ensembles
+Algorithme SommeElementsDistincts
+    Tableau ensemble1[4] = {3, 1, 7, 9}
+    Tableau ensemble2[5] = {2, 4, 1, 9, 3}
+    Tableau distincts[9]
+    entier i, j, k, n1, n2, somme
+    n1 <- 4
+    n2 <- 5
+    k <- 0
+    somme <- 0
+
+    // Ajouter tous les éléments de ensemble1 dans distincts
+    Pour i de 0 à n1-1
+        distincts[k] <- ensemble1[i]
+        k <- k + 1
+    FinPour
+
+    // Ajouter les éléments de ensemble2 qui ne sont pas déjà dans distincts
+    Pour i de 0 à n2-1
+        bool existe <- faux
+        Pour j de 0 à k-1
+            Si ensemble2[i] = distincts[j] Alors
+                existe <- vrai
+            FinSi
+        FinPour
+        Si NON existe Alors
+            distincts[k] <- ensemble2[i]
+            k <- k + 1
+        FinSi
+    FinPour
+
+    // Calculer la somme des éléments distincts
+    Pour i de 0 à k-1
+        somme <- somme + distincts[i]
+    FinPour
+
+    Afficher "La somme des éléments distincts est : ", somme
+
+
